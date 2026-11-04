@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>登录练习页 - Selenium 学习</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background: #f5f7fb; margin: 0; padding: 40px; }
+        .card { background: #fff; width: 460px; margin: 0 auto; padding: 32px 40px; border-radius: 12px;
+                box-shadow: 0 6px 24px rgba(30, 60, 120, .12); }
+        h2 { margin-top: 0; color: #1f3a68; }
+        .row { margin: 16px 0; }
+        label { display: inline-block; width: 90px; color: #4a5568; }
+        input[type="text"], input[type="password"] {
+            width: 300px; padding: 9px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px;
+        }
+        input[type="text"]:focus, input[type="password"]:focus { outline: none; border-color: #3182ce; }
+        button { padding: 10px 26px; background: #3182ce; color: #fff; border: none; border-radius: 6px;
+                 font-size: 15px; cursor: pointer; }
+        button:hover { background: #2b6cb0; }
+        #msg { margin-top: 18px; padding: 10px 14px; border-radius: 6px; display: none; }
+        .ok { background: #e6fffa; color: #1a7f6b; border: 1px solid #9ae6d6; }
+        .err { background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; }
+        .tip { color: #718096; font-size: 12px; margin-top: 6px; }
+        a { color: #3182ce; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2 id="login-title">用户登录</h2>
+    <form id="login-form" action="#" method="post">
+        <div class="row">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" value="">
+        </div>
+        <div class="row">
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password" placeholder="请输入密码">
+        </div>
+        <div class="row">
+            <label>&nbsp;</label>
+            <input type="checkbox" id="remember" name="remember"> 记住我
+        </div>
+        <div class="row">
+            <label>&nbsp;</label>
+            <button type="submit" id="login-btn">登 录</button>
+            <button type="button" id="slow-btn">模拟慢加载</button>
+        </div>
+    </form>
+
+    <!-- 登录反馈提示：默认隐藏，提交或慢加载后显示，可用于练习等待元素可见 -->
+    <div id="msg" data-role="feedback"></div>
+
+    <p class="tip">
+        这是离线练习页：账号 <code>admin</code>，密码 <code>123456</code>。
+        <a href="widgets.html" id="to-widgets">前往综合控件页 →</a>
+    </p>
+</div>
+
+<script>
+    const form = document.getElementById('login-form');
+    const msg = document.getElementById('msg');
+
+    function show(text, cls) {
+        msg.textContent = text;
+        msg.className = cls;
+        msg.style.display = 'block';
+    }
+
+    // 表单提交：校验账号密码，模拟登录结果
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const user = document.getElementById('username').value.trim();
+        const pwd = document.getElementById('password').value;
+        if (user === 'admin' && pwd === '123456') {
+            show('登录成功，欢迎回来！', 'ok');
+        } else if (!user || !pwd) {
+            show('用户名和密码不能为空。', 'err');
+        } else {
+            show('用户名或密码错误。', 'err');
+        }
+    });
+
+    // 模拟慢加载：1.5 秒后才显示提示，用于练习显式等待
+    document.getElementById('slow-btn').addEventListener('click', function () {
+        msg.style.display = 'none';
+        setTimeout(function () {
+            show('慢加载完成：数据已就绪。', 'ok');
+        }, 1500);
+    });
+</script>
+</body>
+</html>

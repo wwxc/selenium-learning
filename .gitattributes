@@ -1,0 +1,12 @@
+# 统一行尾符处理，避免 Windows(CRLF) / Linux(LF) 协作时 diff 混乱
+# `text=auto` 让 Git 自动判断：文本文件入库时统一为 LF，检出不强制 CRLF
+* text=auto
+
+# 明确标注二进制文件（不参与换行符转换、不做文本 diff）
+*.exe binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

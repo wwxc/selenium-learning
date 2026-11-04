@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>综合控件练习页 - Selenium 学习</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background: #f5f7fb; margin: 0; padding: 28px; color: #2d3748; }
+        h2 { color: #1f3a68; margin-top: 0; }
+        h3 { color: #2b4c7e; border-left: 4px solid #3182ce; padding-left: 10px; margin: 26px 0 12px; }
+        .panel { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
+                 box-shadow: 0 4px 16px rgba(30, 60, 120, .10); }
+        select { padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; }
+        button { padding: 8px 18px; background: #3182ce; color: #fff; border: none; border-radius: 6px;
+                 font-size: 14px; cursor: pointer; margin: 4px 4px 4px 0; }
+        button:hover { background: #2b6cb0; }
+        button.gray { background: #718096; }
+        button.gray:hover { background: #4a5568; }
+        .row { margin: 8px 0; }
+        label { margin-right: 14px; }
+        table { border-collapse: collapse; margin-top: 10px; }
+        td, th { border: 1px solid #cbd5e0; padding: 8px 16px; text-align: left; }
+        th { background: #edf2f7; }
+        #hover-box { position: relative; display: inline-block; background: #edf2f7; padding: 10px 22px;
+                     border-radius: 6px; cursor: pointer; }
+        #hover-menu { display: none; position: absolute; top: 100%; left: 0; background: #2d3748;
+                      color: #fff; border-radius: 6px; padding: 8px 0; min-width: 140px; z-index: 10; }
+        #hover-box:hover #hover-menu { display: block; }
+        #hover-menu div { padding: 8px 16px; cursor: pointer; }
+        #hover-menu div:hover { background: #4a5568; }
+        #drag-src { width: 90px; height: 60px; background: #3182ce; color: #fff; border-radius: 8px;
+                    display: flex; align-items: center; justify-content: center; cursor: grab; }
+        #drop-zone { width: 220px; height: 120px; border: 2px dashed #a0aec0; border-radius: 10px;
+                     margin-top: 14px; display: flex; align-items: center; justify-content: center; color: #718096; }
+        iframe { width: 100%; height: 120px; border: 1px solid #cbd5e0; border-radius: 8px; }
+        #lazy-box { margin-top: 10px; color: #1a7f6b; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>综合控件练习页</h2>
+
+<!-- ========== 1. 下拉框 ========== -->
+<h3>1. 下拉框 Select</h3>
+<div class="panel">
+    <div class="row">
+        <label for="city">城市（单选下拉）</label>
+        <select id="city" name="city">
+            <option value="">--请选择--</option>
+            <option value="bj">北京</option>
+            <option value="sh">上海</option>
+            <option value="gz">广州</option>
+            <option value="sz">深圳</option>
+        </select>
+    </div>
+    <div class="row">
+        <label for="hobbies">兴趣（多选列表）</label>
+        <select id="hobbies" name="hobbies" multiple size="4" style="width: 180px;">
+            <option value="read">阅读</option>
+            <option value="music">音乐</option>
+            <option value="sport">运动</option>
+            <option value="game">游戏</option>
+        </select>
+    </div>
+</div>
+
+<!-- ========== 2. 单选 / 复选 ========== -->
+<h3>2. 单选按钮与复选框</h3>
+<div class="panel">
+    <div class="row">
+        <span>性别：</span>
+        <label><input type="radio" name="gender" value="male" id="gender-male"> 男</label>
+        <label><input type="radio" name="gender" value="female" id="gender-female"> 女</label>
+    </div>
+    <div class="row">
+        <span>喜欢的水果：</span>
+        <label><input type="checkbox" name="fruit" value="apple" id="fruit-apple"> 苹果</label>
+        <label><input type="checkbox" name="fruit" value="banana" id="fruit-banana"> 香蕉</label>
+        <label><input type="checkbox" name="fruit" value="cherry" id="fruit-cherry"> 樱桃</label>
+    </div>
+    <button type="button" id="fruit-result-btn" class="gray">查看选中结果</button>
+    <span id="fruit-result" style="margin-left: 10px; color: #1a7f6b;"></span>
+</div>
+
+<!-- ========== 3. 弹窗 ========== -->
+<h3>3. 弹窗 Alert / Confirm / Prompt</h3>
+<div class="panel">
+    <button type="button" id="alert-btn">触发 alert</button>
+    <button type="button" id="confirm-btn">触发 confirm</button>
+    <button type="button" id="prompt-btn">触发 prompt</button>
+    <span id="dialog-result" style="margin-left: 10px; color: #c53030;"></span>
+</div>
+
+<!-- ========== 4. iframe ========== -->
+<h3>4. iframe 内嵌页面</h3>
+<div class="panel">
+    <iframe id="demo-frame" src="frame.html"></iframe>
+</div>
+
+<!-- ========== 5. 多窗口 ========== -->
+<h3>5. 打开新窗口</h3>
+<div class="panel">
+    <button type="button" id="new-window-btn">在新窗口打开页面</button>
+</div>
+
+<!-- ========== 6. 悬停菜单 ========== -->
+<h3>6. 鼠标悬停菜单</h3>
+<div class="panel">
+    <div id="hover-box">
+        鼠标悬停我
+        <div id="hover-menu">
+            <div id="menu-item-1">菜单项一</div>
+            <div id="menu-item-2">菜单项二</div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 7. 拖拽 ========== -->
+<h3>7. 拖拽</h3>
+<div class="panel">
+    <div id="drag-src">拖我</div>
+    <div id="drop-zone">放到这里</div>
+</div>
+
+<!-- ========== 8. 动态加载（等待演示） ========== -->
+<h3>8. 动态加载（显式等待演示）</h3>
+<div class="panel">
+    <button type="button" id="lazy-btn">加载更多数据</button>
+    <div id="lazy-box"></div>
+</div>
+
+<!-- ========== 9. 表格（XPath 练习） ========== -->
+<h3>9. 表格（XPath 练习）</h3>
+<div class="panel">
+    <table id="score-table">
+        <thead>
+            <tr><th>姓名</th><th>语文</th><th>数学</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>张三</td><td>90</td><td>95</td></tr>
+            <tr><td>李四</td><td>80</td><td>88</td></tr>
+            <tr><td>王五</td><td>70</td><td>92</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // ---- 复选框结果 ----
+    document.getElementById('fruit-result-btn').addEventListener('click', function () {
+        const checked = Array.from(document.querySelectorAll('input[name="fruit"]:checked'))
+                             .map(x => x.value);
+        document.getElementById('fruit-result').textContent =
+            checked.length ? '选中：' + checked.join('、') : '未选择任何水果';
+    });
+
+    // ---- 三种弹窗 ----
+    document.getElementById('alert-btn').addEventListener('click', function () {
+        alert('这是一个 alert 弹窗！');
+    });
+    document.getElementById('confirm-btn').addEventListener('click', function () {
+        const ok = confirm('确定要执行该操作吗？');
+        document.getElementById('dialog-result').textContent =
+            ok ? 'confirm 返回：确定' : 'confirm 返回：取消';
+    });
+    document.getElementById('prompt-btn').addEventListener('click', function () {
+        const v = prompt('请输入你的名字：', '张三');
+        document.getElementById('dialog-result').textContent =
+            'prompt 返回：' + (v === null ? '取消' : v);
+    });
+
+    // ---- 新窗口 ----
+    document.getElementById('new-window-btn').addEventListener('click', function () {
+        window.open('https://www.bing.com', '_blank');
+    });
+
+    // ---- 悬停菜单点击 ----
+    document.getElementById('menu-item-1').addEventListener('click', function () {
+        alert('你点击了菜单项一');
+    });
+
+    // ---- 拖拽（HTML5 draggable 用事件模拟） ----
+    const src = document.getElementById('drag-src');
+    const zone = document.getElementById('drop-zone');
+    src.setAttribute('draggable', 'true');
+    src.addEventListener('dragstart', function (e) {
+        e.dataTransfer.setData('text/plain', 'drag-src');
+    });
+    zone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+    });
+    zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        zone.textContent = '已接收拖拽元素';
+        zone.style.borderColor = '#3182ce';
+    });
+
+    // ---- 动态加载：1.2 秒后出现新内容 ----
+    document.getElementById('lazy-btn').addEventListener('click', function () {
+        const box = document.getElementById('lazy-box');
+        box.textContent = '';
+        setTimeout(function () {
+            box.textContent = '数据已加载完成！';
+        }, 1200);
+    });
+</script>
+</body>
+</html>
