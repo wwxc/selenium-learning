@@ -43,16 +43,15 @@ python -c "import selenium; print(selenium.__version__)"
 selenium学习/
 ├── README.md                    # 本学习指南
 ├── requirements.txt             # 依赖清单
-├── .gitignore                   # 排除 .venv / 驱动 / IDE 配置等，别上传它们
-├── .gitattributes               # 统一换行符（Windows/Linux 协作友好）
-├── test.py                      # 原有最小示例（启动边缘→访问百度→退出）
-├── msedgedriver.exe             # Edge 驱动（仅本地文件，已被 .gitignore 排除）
+├── .gitattributes               # 统一换行符
+├── test.py                      # 最小示例
+├── msedgedriver.exe             # Edge 驱动
 │
 ├── utils/
 │   ├── __init__.py
-│   └── driver_factory.py        # 浏览器驱动工厂（统一创建 / 配置 Edge）
+│   └── driver_factory.py        # 浏览器驱动工厂
 │
-├── practice/                    # 本地练习页面（离线可用，DOM 稳定）
+├── practice/                    # 本地练习页面
 │   ├── login.html               # 登录表单：定位 / 输入 / 点击 / 等待
 │   ├── widgets.html             # 综合控件：下拉框 / 单选 / 复选 / 弹窗 / iframe / 新窗口
 │   └── frame.html               # widgets.html 内嵌的 iframe 子页面
@@ -74,18 +73,15 @@ selenium学习/
 ## 三、快速开始
 
 ```powershell
-# 1. 激活环境
+# 激活环境
 .\.venv\Scripts\Activate.ps1
 
-# 2. 运行任意示例（在项目根目录执行）
+# 运行任意示例
 python examples\01_browser_basics.py
-
-# 3. 无头模式运行（不弹窗，适合 CI / 远程）
-python examples\02_locators.py --headless
 ```
 
 > 建议**在项目根目录**运行脚本，`utils` 包才能被正确导入。
-> 部分示例会把截图 / 下载文件保存到项目根目录下的 `output/` 目录（自动创建）。
+> 部分示例会把截图 / 下载文件保存到项目根目录下的 `output/` 目录。
 
 ---
 
@@ -122,18 +118,7 @@ python examples\02_locators.py --headless
 
 ---
 
-## 六、学习建议
-
-- **元素定位优先用 `id`**：唯一且稳定；其次 `css_selector`、`xpath`。
-- **不要在 `time.sleep()` 上偷懒**：用显式等待替代固定休眠，速度与稳定性兼得。
-- **总是 `driver.quit()`**：示例统一用 `try/finally` 保证浏览器被关闭，避免残留进程。
-- **善用开发者工具**：F12 → 元素面板右键 → Copy → Copy selector / Copy XPath，
-  能快速得到定位表达式。
-- **Page Object 思想**：把"页面元素定位 + 页面操作"封装成类，示例见后续可自行扩展。
-
----
-
-## 七、常见问题
+## 六、常见问题
 
 **Q1：`ModuleNotFoundError: No module named 'utils'`**
 > 请在**项目根目录**运行脚本，不要 `cd examples` 后再运行。
@@ -168,12 +153,5 @@ python examples\02_locators.py --headless
 
 ---
 
-## 九、后续可扩展方向
-
-- 用 **unittest / pytest** 组织测试用例（示例脚本当前是"演示式"的）。
-- 引入 **Page Object Model（POM）** 重构页面操作。
-- 用 **Allure / HTMLTestRunner** 生成测试报告。
-- 结合 **pytest-html**、**pytest-xdist** 做并行与报告。
-- 尝试 **Selenium Grid** 做分布式执行。
 
 祝学习顺利，玩得开心！ 🚀
